@@ -1,0 +1,62 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Market Scan Request",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Market Intelligence Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "699f0c4e32f194e3b7d6d20d"
+      },
+      {
+        "id": "equity_agent",
+        "type": "Agent",
+        "label": "Equity & Cash Flow Analyst",
+        "nodeCategory": "agent",
+        "agent_id": "699f0c2ae1f0cf1007fcf5ba"
+      },
+      {
+        "id": "futures_agent",
+        "type": "Agent",
+        "label": "Futures & Basis Analyst",
+        "nodeCategory": "agent",
+        "agent_id": "699f0c2ae6339d263be05622"
+      },
+      {
+        "id": "options_agent",
+        "type": "Agent",
+        "label": "Options Chain Analyst",
+        "nodeCategory": "agent",
+        "agent_id": "699f0c2a3d213724414ababb"
+      },
+      {
+        "id": "scheduler_node",
+        "type": "Agent",
+        "label": "Scheduled: Every 5 min, Mon-Fri 9AM-3PM IST",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Institutional Signal Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "scheduler_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "equity_agent" },
+      { "source": "manager_agent", "target": "futures_agent" },
+      { "source": "manager_agent", "target": "options_agent" },
+      { "source": "equity_agent", "target": "output_node" },
+      { "source": "futures_agent", "target": "output_node" },
+      { "source": "options_agent", "target": "output_node" }
+    ]
+  }
+}

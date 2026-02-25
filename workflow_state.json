@@ -1,0 +1,45 @@
+{
+  "agents": {
+    "market_intelligence_coordinator": {
+      "agent_id": "699f0c4e32f194e3b7d6d20d",
+      "type": "manager",
+      "name": "Market Intelligence Coordinator",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "managed_agents": [
+        "699f0c2ae1f0cf1007fcf5ba",
+        "699f0c2ae6339d263be05622",
+        "699f0c2a3d213724414ababb"
+      ]
+    },
+    "equity_cash_flow_analyst": {
+      "agent_id": "699f0c2ae1f0cf1007fcf5ba",
+      "type": "sub-agent",
+      "name": "Equity & Cash Flow Analyst",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "futures_basis_analyst": {
+      "agent_id": "699f0c2ae6339d263be05622",
+      "type": "sub-agent",
+      "name": "Futures & Basis Analyst",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "options_chain_analyst": {
+      "agent_id": "699f0c2a3d213724414ababb",
+      "type": "sub-agent",
+      "name": "Options Chain Analyst",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    }
+  },
+  "schedule": {
+    "schedule_id": "699f0c56399dfadeac398623",
+    "agent_id": "699f0c4e32f194e3b7d6d20d",
+    "cron_expression": "*/5 9-15 * * 1-5",
+    "timezone": "Asia/Kolkata",
+    "is_active": false,
+    "description": "Every 5 minutes, Monday-Friday, 9 AM to 3 PM IST"
+  }
+}

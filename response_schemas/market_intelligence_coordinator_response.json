@@ -1,0 +1,112 @@
+{
+  "agent_name": "Market Intelligence Coordinator",
+  "agent_id": "699f0c4e32f194e3b7d6d20d",
+  "description": "Coordinates all three market analysis sub-agents, cross-verifies institutional manipulation signals across cash/futures/options, filters false positives, and produces final buy/sell signals with confidence scores and institutional reasoning",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "scan_id": "string",
+    "scan_timestamp": "string",
+    "market_status": "string",
+    "signals": [
+      {
+        "signal_id": "string",
+        "instrument": "string",
+        "direction": "string",
+        "signal_type": "string",
+        "entry_price": "number",
+        "stop_loss": "number",
+        "target_1": "number",
+        "target_2": "number",
+        "risk_reward_ratio": "string",
+        "confidence": "number",
+        "manipulation_type": "string",
+        "dimensions_confirmed": "number",
+        "cash_evidence": "string",
+        "futures_evidence": "string",
+        "options_evidence": "string",
+        "institutional_reasoning": "string",
+        "urgency": "string",
+        "time_horizon": "string"
+      }
+    ],
+    "market_overview": {
+      "nifty_trend": "string",
+      "bank_nifty_trend": "string",
+      "overall_institutional_bias": "string",
+      "sector_activity": [
+        {
+          "sector": "string",
+          "institutional_activity": "string",
+          "direction": "string"
+        }
+      ],
+      "key_levels_nifty": "string",
+      "key_levels_banknifty": "string",
+      "vix_status": "string"
+    },
+    "alerts": [
+      {
+        "alert_type": "string",
+        "message": "string",
+        "severity": "string"
+      }
+    ],
+    "scan_summary": "string",
+    "total_signals": "number",
+    "high_confidence_count": "number"
+  },
+  "example_response": {
+    "scan_id": "Unique scan identifier",
+    "scan_timestamp": "ISO timestamp",
+    "market_status": "open/closed/pre-open",
+    "signals": [
+      {
+        "signal_id": "sample string",
+        "instrument": "sample string",
+        "direction": "BUY/SELL",
+        "signal_type": "F&O/Equity/Commodity/Metal",
+        "entry_price": 0,
+        "stop_loss": 0,
+        "target_1": 0,
+        "target_2": 0,
+        "risk_reward_ratio": "sample string",
+        "confidence": 0,
+        "manipulation_type": "fake_volume/oi_buildup/basis_anomaly/options_manipulation/retail_trap",
+        "dimensions_confirmed": 0,
+        "cash_evidence": "sample string",
+        "futures_evidence": "sample string",
+        "options_evidence": "sample string",
+        "institutional_reasoning": "sample string",
+        "urgency": "Immediate/High/Medium/Low",
+        "time_horizon": "Intraday/Short-term/Medium-term"
+      }
+    ],
+    "market_overview": {
+      "nifty_trend": "sample string",
+      "bank_nifty_trend": "sample string",
+      "overall_institutional_bias": "Bullish/Bearish/Neutral",
+      "sector_activity": [
+        {
+          "sector": "sample string",
+          "institutional_activity": "sample string",
+          "direction": "sample string"
+        }
+      ],
+      "key_levels_nifty": "sample string",
+      "key_levels_banknifty": "sample string",
+      "vix_status": "sample string"
+    },
+    "alerts": [
+      {
+        "alert_type": "high_confidence_signal/unusual_activity/manipulation_detected",
+        "message": "sample string",
+        "severity": "Critical/High/Medium"
+      }
+    ],
+    "scan_summary": "One-paragraph overall scan summary",
+    "total_signals": 0,
+    "high_confidence_count": 0
+  }
+}
